@@ -1,0 +1,38 @@
+# Default configuration. Every run loads this, then applies overrides, then logs the result.
+# Override from the CLI:  python scripts/smoke_run.py seed=7 reward.lam_q=0.5
+project:
+  name: voicebill
+  phase: 0
+
+seed: 42
+
+paths:
+  data_dir: data
+  runs_dir: runs
+
+# Model choices are NOT decided yet. Each phase fills in one of these after we compare options.
+models:
+  asr: null          # Phase 1-2
+  tts: null          # Phase 1-2
+  llm_policy: null   # Phase 3
+  embedding: null    # Phase 8
+  ocr: null          # Phase 9
+  serving: null      # Phase 10
+
+# PLACEHOLDER values. They are tuned/justified in Phase 4 when the reward function is built.
+# Ordering matters: wrong drug > wrong strength > wrong quantity.
+reward:
+  r_correct: 5.0
+  w_wrong_drug: 10.0
+  w_wrong_strength: 6.0
+  w_wrong_quantity: 3.0
+  w_split_error: 3.0
+  lam_q: 0.3         # cost per question; swept later for the accuracy-vs-questions curve
+  lam_l: 0.05        # cost per lookup
+  lam_f: 2.0         # cost per false trigger (non-order treated as order)
+  lam_m: 4.0         # cost per missed order
+
+tracking:
+  backend: mlflow
+  experiment: voicebill
+  uri: sqlite:///runs/mlflow.db
