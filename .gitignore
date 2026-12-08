@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Data and model weights: NEVER commit. Scripts regenerate/download them. ---
+data/*
+!data/README.md
+models/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.wav
+*.mp3
+*.flac
+
+# --- Experiment tracking outputs ---
+runs/
+mlruns/
+mlartifacts/
+mlflow.db
+wandb/
+
+# --- Secrets and local config ---
+.env
+*.local.yaml
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/settings.local.json
