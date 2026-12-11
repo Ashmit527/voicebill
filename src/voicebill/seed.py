@@ -1,22 +1,30 @@
-"""Reproducibility: one function that seeds every random number generator we use.
-
->>> YOUR TASK (Phase 0): implement set_seed. See tests/test_seed.py for what it must satisfy.
-"""
+"""Reproducibility: one function that seeds every random number generator we use."""
 
 from __future__ import annotations
 
+import random
+
+import numpy as np
+
 
 def set_seed(seed: int) -> None:
-    """Seed Python's `random`, NumPy, and (if installed) PyTorch.
+    """Seed Python's `random`, NumPy, and (if installed) PyTorch."""
+    # 1. Python's built-in generator (used for shuffling, sampling templates, etc.)
+    random.seed(seed)
 
-    Hints:
-      * `import random` -> random.seed(...)
-      * NumPy has its own generator: np.random.seed(...)
-      * torch is NOT installed yet and must stay optional. Wrap the import in
-        try/except ImportError, and inside it seed torch.manual_seed(...) and
-        torch.cuda.manual_seed_all(...).
-      * Bonus (think about why): os.environ["PYTHONHASHSEED"] only affects NEW
-        interpreter processes. Setting it here is not enough on its own. Add a
-        comment saying what you'd do instead.
-    """
-    raise NotImplementedError("Phase 0 exercise: implement set_seed")
+    # 2. NumPy's global generator. It keeps its own state, separate from `random`.
+    np.random.seed(seed)
+
+    # 3. PyTorch has its own generators too (CPU and every GPU). torch is not installed
+    #    yet, so this must be optional: if the import fails we simply skip it.
+    try:
+        import torch
+
+        torch.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+    except ImportError:
+        pass
+
+    # Note: PYTHONHASHSEED is read once when Python starts, so setting it here would be
+    # too late. To control it, set it in the shell BEFORE launching, e.g.
+    #   $env:PYTHONHASHSEED = "0"; python scripts/smoke_run.py
